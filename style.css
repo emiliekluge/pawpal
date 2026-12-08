@@ -1,0 +1,225 @@
+/* ADD YOUR CUSTOM CSS TO THIS FILE BELOW */
+/* ==========================================================================
+   PawPal - custom styles (loads AFTER Bootstrap, so these rules win ties)
+   Sections: 1 Tokens | 2 Bootstrap overrides | 3 Base | 4 Components | 5 Motion
+   ========================================================================== */
+
+
+/* 1. DESIGN TOKENS
+   Contrast notes (checked by estimate; confirm at webaim.org/resources/contrastchecker):
+   - --pp-primary (#4F7CAC) is about 4.4:1 on white: fine for large shapes and icons,
+     NOT for small text or button labels. Use --pp-primary-strong for those.
+   - --pp-accent (#E9B949) is a fill only. Never use it as text color, and always
+     put dark text (--pp-ink) on top of it.
+   ------------------------------------------------------------------------ */
+:root {
+  /* Color */
+  --pp-primary: #4F7CAC;          /* large fills, icons, borders */
+  --pp-primary-strong: #3D6A99;   /* buttons, links, small text (about 5.6:1 on white) */
+  --pp-primary-deep: #2F5580;     /* hover / pressed states */
+  --pp-primary-tint: #E4EDF6;     /* soft backgrounds, info badges */
+  --pp-ink: #25364A;              /* headings and body text */
+  --pp-ink-muted: #5A6B7F;        /* secondary text (about 5.2:1 on page background) */
+  --pp-bg: #F8FAFC;               /* page background */
+  --pp-surface: #FFFFFF;          /* cards */
+  --pp-border: #E2E8F0;           /* dividers and card borders */
+  --pp-accent: #E9B949;           /* highlights only; dark text on top */
+  --pp-accent-tint: #FBF1D6;
+
+  /* Status pairs: tinted background + dark text. Always pair with a text label or icon. */
+  --pp-ok-bg: #E3F1EA;    --pp-ok-text: #1E5B3F;
+  --pp-warn-bg: #FBF1D6;  --pp-warn-text: #6B4E00;
+  --pp-alert-bg: #FBE4E4; --pp-alert-text: #8A2A2A;
+
+  /* Type */
+  --pp-font-heading: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pp-font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Shape: three radii, so hierarchy shows in the shape (not one radius on everything) */
+  --pp-radius-sm: 0.5rem;   /* badges, inputs */
+  --pp-radius-md: 0.75rem;  /* buttons */
+  --pp-radius-lg: 1.25rem;  /* cards */
+
+  /* Soft, blue-tinted shadows */
+  --pp-shadow-sm: 0 1px 2px rgba(37, 54, 74, 0.06), 0 1px 3px rgba(37, 54, 74, 0.04);
+  --pp-shadow-md: 0 4px 12px rgba(37, 54, 74, 0.08);
+
+  /* Spacing between page sections (Bootstrap's spacers handle everything smaller) */
+  --pp-section-gap: 3rem;
+}
+
+
+/* 2. BOOTSTRAP OVERRIDES
+   Bootstrap 5.3 reads its own CSS variables, so we change those instead of fighting specificity.
+   ------------------------------------------------------------------------ */
+:root {
+  --bs-body-font-family: var(--pp-font-body);
+  --bs-body-color: var(--pp-ink);
+  --bs-body-bg: var(--pp-bg);
+  --bs-body-line-height: 1.6;
+  --bs-secondary-color: var(--pp-ink-muted);
+  --bs-border-color: var(--pp-border);
+  --bs-link-color: var(--pp-primary-strong);
+  --bs-link-hover-color: var(--pp-primary-deep);
+}
+
+/* Buttons set their colors on the class itself, so override at that level */
+.btn {
+  --bs-btn-border-radius: var(--pp-radius-md);
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-padding-x: 1.25rem;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--pp-primary-strong);
+  --bs-btn-border-color: var(--pp-primary-strong);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--pp-primary-deep);
+  --bs-btn-hover-border-color: var(--pp-primary-deep);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--pp-primary-deep);
+  --bs-btn-active-border-color: var(--pp-primary-deep);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--pp-primary-strong);
+  --bs-btn-border-color: var(--pp-primary-strong);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--pp-primary-strong);
+  --bs-btn-hover-border-color: var(--pp-primary-strong);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--pp-primary-deep);
+  --bs-btn-active-border-color: var(--pp-primary-deep);
+}
+
+/* Cards */
+.card {
+  --bs-card-border-color: var(--pp-border);
+  --bs-card-border-radius: var(--pp-radius-lg);
+  --bs-card-inner-border-radius: calc(var(--pp-radius-lg) - 1px);
+  --bs-card-bg: var(--pp-surface);
+  --bs-card-spacer-x: 1.5rem;
+  --bs-card-spacer-y: 1.5rem;
+  box-shadow: var(--pp-shadow-sm);
+}
+
+
+/* 3. BASE
+   ------------------------------------------------------------------------ */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--pp-font-heading);
+  font-weight: 600;
+  color: var(--pp-ink);
+  line-height: 1.25;
+}
+
+h1, .h1 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem); }
+h2, .h2 { font-size: clamp(1.35rem, 1.2rem + 0.75vw, 1.6rem); }
+h3, .h3 { font-size: 1.15rem; }
+
+/* Keep reading lines comfortable */
+.pp-prose { max-width: 65ch; }
+
+/* Muted secondary text */
+.pp-muted { color: var(--pp-ink-muted); }
+
+/* Space between major sections of a page */
+.pp-section { margin-bottom: var(--pp-section-gap); }
+
+/* Visible keyboard focus everywhere. The white inner ring keeps it visible on dark fills. */
+:focus-visible {
+  outline: 3px solid var(--pp-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--pp-ink);
+  color: #fff;
+  border-radius: var(--pp-radius-sm);
+}
+.skip-link:focus { top: 1rem; color: #fff; }
+
+
+/* 4. COMPONENTS
+   ------------------------------------------------------------------------ */
+
+/* Navbar */
+.pp-navbar {
+  background: var(--pp-surface);
+  border-bottom: 1px solid var(--pp-border);
+}
+.pp-navbar .navbar-brand {
+  font-family: var(--pp-font-heading);
+  font-weight: 600;
+  color: var(--pp-ink);
+}
+.pp-navbar .nav-link { color: var(--pp-ink); }
+.pp-navbar .nav-link:hover { color: var(--pp-primary-strong); }
+
+/* Current page: bold + underline, so it doesn't rely on color alone */
+.pp-navbar .nav-link[aria-current="page"] {
+  font-weight: 600;
+  color: var(--pp-primary-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35rem;
+}
+
+/* Emergency link: its own look so it's findable at a glance */
+.pp-navbar .nav-emergency {
+  color: var(--pp-alert-text);
+  background: var(--pp-alert-bg);
+  border-radius: var(--pp-radius-sm);
+  font-weight: 500;
+}
+.pp-navbar .nav-emergency:hover { color: var(--pp-alert-text); filter: brightness(0.97); }
+
+/* Status badges: a tinted pill with dark text. Add a text label (and ideally an icon). */
+.pp-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--pp-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.pp-badge-ok    { background: var(--pp-ok-bg);    color: var(--pp-ok-text); }
+.pp-badge-warn  { background: var(--pp-warn-bg);  color: var(--pp-warn-text); }
+.pp-badge-alert { background: var(--pp-alert-bg); color: var(--pp-alert-text); }
+.pp-badge-info  { background: var(--pp-primary-tint); color: var(--pp-primary-deep); }
+
+/* Accent highlight bar: the one place the yellow appears, as a fill with dark text */
+.pp-highlight {
+  background: var(--pp-accent-tint);
+  border-left: 4px solid var(--pp-accent);
+  color: var(--pp-ink);
+  border-radius: var(--pp-radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+/* Footer */
+.pp-footer {
+  border-top: 1px solid var(--pp-border);
+  color: var(--pp-ink-muted);
+  font-size: 0.875rem;
+}
+
+
+/* 5. MOTION
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
